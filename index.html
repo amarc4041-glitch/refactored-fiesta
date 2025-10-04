@@ -1,0 +1,56 @@
+<!-- UPI Withdraw Modal -->
+<div id="upiModal" class="overlay" style="display:none" aria-hidden="true">
+  <div class="bg" onclick="closeUpiModal()"></div>
+  <div class="modal" role="dialog" aria-label="Enter UPI ID">
+    <h3 style="margin:0 0 6px 0">Withdraw to UPI</h3>
+    <input type="text" id="upiInput" placeholder="Enter your UPI ID" 
+           style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);margin-top:12px;background:rgba(0,0,0,0.3);color:#fff">
+    <button class="continueBtn" id="upiWithdrawBtn" style="margin-top:14px" disabled>✅ Confirm Withdraw</button>
+  </div>
+</div>
+
+<script>
+  // when Withdraw clicked → show channels first
+  withdrawBtn.addEventListener('click', ()=>{
+    closeWinModal();
+    renderChannelsList();
+    openChannelsModal();
+  });
+
+  // when all channels joined → then show UPI modal
+  channelsContinueBtn.addEventListener('click', ()=>{
+    if(joined.size >= channels.length){
+      closeChannelsModal();
+      openUpiModal();
+    } else {
+      alert('Please join all channels to continue.');
+    }
+  });
+
+  // UPI Modal handling
+  const upiModal = document.getElementById('upiModal');
+  const upiInput = document.getElementById('upiInput');
+  const upiWithdrawBtn = document.getElementById('upiWithdrawBtn');
+
+  function openUpiModal(){
+    upiModal.style.display = 'flex';
+    upiModal.setAttribute('aria-hidden','false');
+  }
+  function closeUpiModal(){
+    upiModal.style.display = 'none';
+    upiModal.setAttribute('aria-hidden','true');
+  }
+
+  upiInput.addEventListener('input', ()=>{
+    if(upiInput.value.trim().length > 5){ // simple validation
+      upiWithdrawBtn.disabled = false;
+    } else {
+      upiWithdrawBtn.disabled = true;
+    }
+  });
+
+  upiWithdrawBtn.addEventListener('click', ()=>{
+    closeUpiModal();
+    alert('Withdraw request placed to: ' + upiInput.value + '\n(Demo only – backend needed for real payout)');
+  });
+  </script>
